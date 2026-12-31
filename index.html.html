@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atharv Modak House | Online Order</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#33251c;background:#fff8ef}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:680px;margin:auto;padding:22px}
+header{text-align:center;padding:26px 16px;background:#7a2e16;color:white;border-radius:18px}
+h1{margin:0 0 8px;font-size:30px}header p{margin:0}
+.card{background:white;padding:20px;margin-top:16px;border-radius:16px;box-shadow:0 3px 16px #5b301015}
+label{display:block;font-weight:650;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8c9bc;border-radius:9px;font:inherit;background:#fff}
+button{width:100%;border:0;border-radius:10px;background:#16834a;color:white;font:inherit;font-weight:700;padding:14px;margin-top:18px;cursor:pointer}
+.small{font-size:13px;color:#76685e}.price{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Atharv Modak House</h1><p>घरगुती चविष्ट उकडीचे मोदक</p></header>
+<section class="card">
+<h2>आमचा मेन्यू</h2>
+<div class="price"><span>६ उकडीचे मोदक</span><strong>₹180</strong></div>
+<div class="price"><span>१२ उकडीचे मोदक</span><strong>₹350</strong></div>
+<p class="small">वरील किंमती नमुना आहेत. प्रकाशित करण्यापूर्वी योग्य किंमती भरा.</p>
+</section>
+<section class="card">
+<h2>ऑर्डर द्या</h2>
+<form id="orderForm">
+<label for="customer">तुमचे नाव</label><input id="customer" required placeholder="पूर्ण नाव">
+<label for="phone">मोबाईल नंबर</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="१० अंकी मोबाईल नंबर">
+<label for="item">मोदक पॅक निवडा</label>
+<select id="item"><option value="६ उकडीचे मोदक - ₹180">६ उकडीचे मोदक - ₹180</option><option value="१२ उकडीचे मोदक - ₹350">१२ उकडीचे मोदक - ₹350</option></select>
+<label for="qty">पॅकची संख्या</label><input id="qty" type="number" min="1" value="1" required>
+<label for="address">डिलिव्हरीचा पूर्ण पत्ता</label><textarea id="address" rows="3" required placeholder="घर क्रमांक, इमारत, परिसर, पिनकोड"></textarea>
+<label for="date">डिलिव्हरीची तारीख</label><input id="date" type="date" required>
+<label for="notes">विशेष सूचना (ऐच्छिक)</label><textarea id="notes" rows="2" placeholder="उदा. कमी गोड / डिलिव्हरीची वेळ"></textarea>
+<button type="submit">WhatsApp वर ऑर्डर पाठवा</button>
+</form>
+<p class="small">डिलिव्हरी एरिया: संपूर्ण डोंबिवली. डिलिव्हरी चार्ज अंतरानुसार ठरेल. बटण दाबल्यावर WhatsApp उघडेल. मेसेज तपासून Send करा. ऑर्डरची पुष्टी आणि डिलिव्हरी चार्ज व्यवसायाकडून मिळाल्यावरच ऑर्डर निश्चित समजा.</p>
+</section>
+<p class="small" style="text-align:center">संपूर्ण डोंबिवलीमध्ये स्वतः डिलिव्हरी • डिलिव्हरी चार्ज अंतरानुसार ठरेल; अंतिम शुल्क WhatsApp वर निश्चित केले जाईल.</p>
+</div>
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const msg=`नमस्कार Atharv Modak House,%0Aमला मोदकांची ऑर्डर द्यायची आहे.%0A%0Aनाव: ${encodeURIComponent(v('customer'))}%0Aमोबाईल: ${encodeURIComponent(v('phone'))}%0Aपॅक: ${encodeURIComponent(v('item'))}%0Aसंख्या: ${encodeURIComponent(v('qty'))}%0Aपत्ता: ${encodeURIComponent(v('address'))}%0Aतारीख: ${encodeURIComponent(v('date'))}%0Aसूचना: ${encodeURIComponent(v('notes')||'नाही')}`;
+ window.open('https://wa.me/917757034939?text='+msg,'_blank');
+});
+</script>
+</body>
+</html>
